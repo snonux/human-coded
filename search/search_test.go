@@ -45,7 +45,7 @@ func TestGoMap(t *testing.T) {
 	}
 }
 
-func test(s Put, l int, t *testing.T) {
+func test(s Set, l int, t *testing.T) {
 	keys := ds.NewRandomArrayList(l, l)
 	randoms := ds.NewRandomArrayList(l, -1)
 	mapping := make(map[int]int, l)
@@ -141,7 +141,7 @@ func BenchmarkGoMap(t *testing.B) {
 	}
 }
 
-func benchmark(s Put, l int, b *testing.B) {
+func benchmark(s Set, l int, b *testing.B) {
 	list := ds.NewRandomArrayList(l, -1)
 
 	b.Run(fmt.Sprintf("random(%d)", l), func(b *testing.B) {

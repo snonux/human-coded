@@ -7,7 +7,7 @@ var (
 	NotImplemented = fmt.Errorf("method not implemented")
 )
 
-type Put interface {
+type Set interface {
 	Empty() bool
 	Size() int
 	Put(key int, val int)
