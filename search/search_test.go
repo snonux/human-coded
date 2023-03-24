@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/snonux/algorithms/ds"
-	"github.com/snonux/algorithms/sort"
+	"codeberg.org/snonux/algorithms/ds"
+	"codeberg.org/snonux/algorithms/sort"
 )
 
 const factor int = 10

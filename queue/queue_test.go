@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/snonux/algorithms/ds"
+	"codeberg.org/snonux/algorithms/ds"
 )
 
 const minLength int = 1

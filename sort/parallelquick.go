@@ -3,7 +3,7 @@ package sort
 import (
 	"sync"
 
-	"github.com/snonux/algorithms/ds"
+	"codeberg.org/snonux/algorithms/ds"
 )
 
 func ParallelQuick(a ds.ArrayList) ds.ArrayList {

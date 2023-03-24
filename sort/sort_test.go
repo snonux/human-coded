@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/snonux/algorithms/ds"
+	"codeberg.org/snonux/algorithms/ds"
 )
 
 // Store results here to avoid compiler optimizations

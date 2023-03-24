@@ -1,7 +1,7 @@
 package sort
 
 import (
-	"github.com/snonux/algorithms/ds"
+	"codeberg.org/snonux/algorithms/ds"
 )
 
 func Shell(a ds.ArrayList) ds.ArrayList {

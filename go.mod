@@ -1,5 +1,3 @@
-module github.com/snonux/algorithms
+module codeberg.org/snonux/algorithms
 
-go 1.14
-
-require golang.org/x/tools/gopls v0.5.2 // indirect
+go 1.19

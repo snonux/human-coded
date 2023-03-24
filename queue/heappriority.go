@@ -1,7 +1,7 @@
 package queue
 
 import (
-	"github.com/snonux/algorithms/ds"
+	"codeberg.org/snonux/algorithms/ds"
 )
 
 type HeapPriority struct {

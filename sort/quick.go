@@ -3,7 +3,7 @@ package sort
 import (
 	"math/rand"
 
-	"github.com/snonux/algorithms/ds"
+	"codeberg.org/snonux/algorithms/ds"
 )
 
 func Quick(a ds.ArrayList) ds.ArrayList {
