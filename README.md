@@ -3,7 +3,7 @@ Algorithms
 
 # Introduction
 
-This includes exercises from the Algorithms lecture. Well, this is just a refresh exercise.
+This includes exercises from the Algorithms lecture. Well, this is just a refresher exercise.
 
 # Testing
 
