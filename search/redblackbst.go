@@ -35,7 +35,7 @@ func (n *rbNode[K,V]) String() string {
 	if n.color == black {
 		color = "black"
 	}
-	return fmt.Sprintf("rbNode[K,V]{%v;%d:%d,%s,%d,%s,%s}",
+	return fmt.Sprintf("rbNode[K,V]{%v;%v:%v,%s,%d,%s,%s}",
 		n.deleted,
 		n.key,
 		n.val,

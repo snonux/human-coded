@@ -20,7 +20,7 @@ func (n *node[K,V]) String() string {
 		return n.String()
 	}
 
-	return fmt.Sprintf("node[K,V]{%d:%d,%s,%s}",
+	return fmt.Sprintf("node[K,V]{%v:%v,%s,%s}",
 		n.key,
 		n.val,
 		recurse(n.left),
