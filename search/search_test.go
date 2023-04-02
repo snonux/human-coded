@@ -17,41 +17,41 @@ var benchResult int
 
 func TestElementary(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test(NewElementary(), i, t)
+		test[int,int](NewElementary[int,int](), i, t)
 	}
 }
 
 func TestBST(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test(NewBST(), i, t)
+		test[int,int](NewBST[int,int](), i, t)
 	}
 }
 
 func TestRedBlackBST(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test(NewRedBlackBST(), i, t)
+		test[int,int](NewRedBlackBST[int,int](), i, t)
 	}
 }
 
 func TestHash(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test(NewHash(i*2), i, t)
+		test[int,int](NewHash[int,int](i*2), i, t)
 	}
 }
 
 func TestGoMap(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test(NewGoMap(), i, t)
+		test[int,int](NewGoMap[int,int](), i, t)
 	}
 }
 
-func test(s Set, l int, t *testing.T) {
-	keys := ds.NewRandomArrayList(l, l)
-	randoms := ds.NewRandomArrayList(l, -1)
-	mapping := make(map[int]int, l)
+func test[K ds.Integer, V ds.Number](s Set[K,V], l int, t *testing.T) {
+	keys := ds.NewRandomArrayList[V](l, l)
+	randoms := ds.NewRandomArrayList[V](l, -1)
+	mapping := make(map[K]V, l)
 
-	get := func(key int, del bool) int {
-		var val int
+	get := func(key K, del bool) V {
+		var val V
 		var err error
 		switch {
 		case del:
@@ -78,10 +78,10 @@ func test(s Set, l int, t *testing.T) {
 		}
 		return val
 	}
-	testGet := func(key int) int { return get(key, false) }
-	testDel := func(key int) int { return get(key, true) }
+	testGet := func(key K) V { return get(key, false) }
+	testDel := func(key K) V { return get(key, true) }
 
-	testPut := func(key, val int) {
+	testPut := func(key K, val V) {
 		s.Put(key, val)
 		mapping[key] = val
 		//t.Log("Put", key, val)
@@ -89,7 +89,7 @@ func test(s Set, l int, t *testing.T) {
 	}
 
 	//t.Log("Put random key-values", l)
-	var prevKey int
+	var prevKey K
 	for _, key := range sort.Shuffle(keys) {
 		testPut(key, randoms[key])
 		testGet(prevKey)
@@ -107,42 +107,42 @@ func test(s Set, l int, t *testing.T) {
 }
 
 func BenchmarkElementary(t *testing.B) {
-	s := NewElementary()
+	s := NewElementary[int,int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark(s, i, t)
+		benchmark[int,int](s, i, t)
 	}
 }
 
 func BenchmarkBST(t *testing.B) {
-	s := NewBST()
+	s := NewBST[int,int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark(s, i, t)
+		benchmark[int,int](s, i, t)
 	}
 }
 
 func BenchmarkRedBlackBST(t *testing.B) {
-	s := NewRedBlackBST()
+	s := NewRedBlackBST[int,int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark(s, i, t)
+		benchmark[int,int](s, i, t)
 	}
 }
 
 func BenchmarkHash(t *testing.B) {
-	s := NewHash(maxLength * 2)
+	s := NewHash[int,int](maxLength * 2)
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark(s, i, t)
+		benchmark[int,int](s, i, t)
 	}
 }
 
 func BenchmarkGoMap(t *testing.B) {
-	s := NewGoMap()
+	s := NewGoMap[int,int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark(s, i, t)
+		benchmark[int,int](s, i, t)
 	}
 }
 
-func benchmark(s Set, l int, b *testing.B) {
-	list := ds.NewRandomArrayList(l, -1)
+func benchmark[K ds.Integer, V ds.Number](s Set[K,V], l int, b *testing.B) {
+	list := ds.NewRandomArrayList[V](l, -1)
 
 	b.Run(fmt.Sprintf("random(%d)", l), func(b *testing.B) {
 		b.ResetTimer()

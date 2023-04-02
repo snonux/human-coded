@@ -4,7 +4,7 @@ import (
 	"codeberg.org/snonux/algorithms/ds"
 )
 
-func Selection(a ds.ArrayList) ds.ArrayList {
+func Selection[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
 	l := len(a)
 
 	for i := 0; i < l; i++ {

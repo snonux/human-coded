@@ -6,7 +6,7 @@ import (
 	"codeberg.org/snonux/algorithms/ds"
 )
 
-func Shuffle(a ds.ArrayList) ds.ArrayList {
+func Shuffle[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
 	l := len(a)
 
 	for i := 0; i < l; i++ {

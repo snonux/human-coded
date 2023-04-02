@@ -2,6 +2,7 @@ package search
 
 import (
 	"fmt"
+	"codeberg.org/snonux/algorithms/ds"
 )
 
 type linkColor bool
@@ -11,19 +12,19 @@ const (
 	black linkColor = false
 )
 
-type rbNode struct {
-	key      int
-	val      int
+type rbNode[K,V ds.Number] struct {
+	key      K
+	val      V
 	color    linkColor
 	capacity int
-	left     *rbNode
-	right    *rbNode
+	left     *rbNode[K,V]
+	right    *rbNode[K,V]
 	// Just mark a node as deleted if deleted. Not fully implemented in lecture.
 	deleted bool
 }
 
-func (n *rbNode) String() string {
-	recurse := func(n *rbNode) string {
+func (n *rbNode[K,V]) String() string {
+	recurse := func(n *rbNode[K,V]) string {
 		if n == nil {
 			return ""
 		}
@@ -34,7 +35,7 @@ func (n *rbNode) String() string {
 	if n.color == black {
 		color = "black"
 	}
-	return fmt.Sprintf("rbNode{%v;%d:%d,%s,%d,%s,%s}",
+	return fmt.Sprintf("rbNode[K,V]{%v;%d:%d,%s,%d,%s,%s}",
 		n.deleted,
 		n.key,
 		n.val,
@@ -45,61 +46,61 @@ func (n *rbNode) String() string {
 	)
 }
 
-func (n *rbNode) isRed() bool {
+func (n *rbNode[K,V]) isRed() bool {
 	if n == nil {
 		return false
 	}
 	return n.color == red
 }
 
-func (n *rbNode) Capacity() int {
+func (n *rbNode[K,V]) Capacity() int {
 	if n == nil {
 		return 0
 	}
 	return n.capacity
 }
 
-type RedBlackBST struct {
-	root *rbNode
+type RedBlackBST[K,V ds.Number] struct {
+	root *rbNode[K,V]
 	size int
 }
 
-func NewRedBlackBST() *RedBlackBST {
-	return &RedBlackBST{}
+func NewRedBlackBST[K,V ds.Number]() *RedBlackBST[K,V] {
+	return &RedBlackBST[K,V]{}
 }
 
-func (t *RedBlackBST) String() string {
+func (t *RedBlackBST[K,V]) String() string {
 	if t.Empty() {
-		return fmt.Sprintf("RedBlackBST{%d:%d}", t.Size(), t.Capacity())
+		return fmt.Sprintf("RedBlackBST[K,V]{%d:%d}", t.Size(), t.Capacity())
 	}
 
-	return fmt.Sprintf("RedBlackBST{%d:%d;%s}", t.Size(), t.Capacity(), t.root)
+	return fmt.Sprintf("RedBlackBST[K,V]{%d:%d;%s}", t.Size(), t.Capacity(), t.root)
 }
 
-func (t *RedBlackBST) Size() int {
+func (t *RedBlackBST[K,V]) Size() int {
 	return t.size
 }
 
-func (t *RedBlackBST) Empty() bool {
+func (t *RedBlackBST[K,V]) Empty() bool {
 	return t.Size() == 0
 }
 
-func (t *RedBlackBST) Capacity() int {
+func (t *RedBlackBST[K,V]) Capacity() int {
 	if t.root == nil {
 		return 0
 	}
 	return t.root.capacity
 }
 
-func (t *RedBlackBST) Put(key, val int) {
+func (t *RedBlackBST[K,V]) Put(key K, val V) {
 	t.root = t.put(t.root, key, val)
 	t.root.color = black
 }
 
-func (t *RedBlackBST) put(n *rbNode, key, val int) *rbNode {
+func (t *RedBlackBST[K,V]) put(n *rbNode[K,V], key K, val V) *rbNode[K,V] {
 	if n == nil {
 		t.size++
-		return &rbNode{key, val, red, 1, nil, nil, false}
+		return &rbNode[K,V]{key, val, red, 1, nil, nil, false}
 	}
 
 	switch {
@@ -128,11 +129,11 @@ func (t *RedBlackBST) put(n *rbNode, key, val int) *rbNode {
 	return n
 }
 
-func (t *RedBlackBST) Get(key int) (int, error) {
+func (t *RedBlackBST[K,V]) Get(key K) (V, error) {
 	return t.get(t.root, key)
 }
 
-func (t *RedBlackBST) get(n *rbNode, key int) (int, error) {
+func (t *RedBlackBST[K,V]) get(n *rbNode[K,V], key K) (V, error) {
 	if n == nil {
 		return 0, NotFound
 	}
@@ -150,11 +151,11 @@ func (t *RedBlackBST) get(n *rbNode, key int) (int, error) {
 	}
 }
 
-func (t *RedBlackBST) Del(key int) (int, error) {
+func (t *RedBlackBST[K,V]) Del(key K) (V, error) {
 	return t.del(t.root, key)
 }
 
-func (t *RedBlackBST) del(n *rbNode, key int) (int, error) {
+func (t *RedBlackBST[K,V]) del(n *rbNode[K,V], key K) (V, error) {
 	if n == nil {
 		return 0, NotFound
 	}
@@ -171,12 +172,12 @@ func (t *RedBlackBST) del(n *rbNode, key int) (int, error) {
 		t.size--
 		n.deleted = true
 		val := n.val
-		n.val = -1
+		n.val = 0 
 		return val, nil
 	}
 }
 
-func (t *RedBlackBST) rotateLeft(n *rbNode) *rbNode {
+func (t *RedBlackBST[K,V]) rotateLeft(n *rbNode[K,V]) *rbNode[K,V] {
 	x := n.right
 	n.right = x.left
 	x.left = n
@@ -190,7 +191,7 @@ func (t *RedBlackBST) rotateLeft(n *rbNode) *rbNode {
 	return x
 }
 
-func (t *RedBlackBST) rotateRight(n *rbNode) *rbNode {
+func (t *RedBlackBST[K,V]) rotateRight(n *rbNode[K,V]) *rbNode[K,V] {
 	x := n.left
 	n.left = x.right
 	x.right = n
@@ -204,7 +205,7 @@ func (t *RedBlackBST) rotateRight(n *rbNode) *rbNode {
 	return x
 }
 
-func (t *RedBlackBST) flipColors(n *rbNode) {
+func (t *RedBlackBST[K,V]) flipColors(n *rbNode[K,V]) {
 	n.color = red
 	n.left.color = black
 	n.right.color = black

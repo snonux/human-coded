@@ -1,35 +1,39 @@
 package search
 
-type GoMap map[int]int
+import (
+	"codeberg.org/snonux/algorithms/ds"
+)
 
-func NewGoMap() GoMap {
-	return make(GoMap)
+type GoMap[K,V ds.Number] map[K]V
+
+func NewGoMap[K,V ds.Number] () GoMap[K,V] {
+	return make(GoMap[K,V])
 }
 
-func (m GoMap) Empty() bool {
+func (m GoMap[K,V]) Empty() bool {
 	return m.Size() == 0
 }
 
-func (m GoMap) Size() int {
+func (m GoMap[K,V]) Size() int {
 	return len(m)
 }
 
-func (m GoMap) Put(key, val int) {
+func (m GoMap[K,V]) Put(key K, val V) {
 	m[key] = val
 }
 
-func (m GoMap) Get(key int) (int, error) {
+func (m GoMap[K,V]) Get(key K) (V, error) {
 	val, ok := m[key]
 	if !ok {
-		return -1, NotFound
+		return 0, NotFound
 	}
 	return val, nil
 }
 
-func (m GoMap) Del(key int) (int, error) {
+func (m GoMap[K,V]) Del(key K) (V, error) {
 	val, ok := m[key]
 	if !ok {
-		return -1, NotFound
+		return 0, NotFound
 	}
 	delete(m, key)
 	return val, nil

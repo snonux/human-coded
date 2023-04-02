@@ -4,7 +4,7 @@ import (
 	"codeberg.org/snonux/algorithms/ds"
 )
 
-func Shell(a ds.ArrayList) ds.ArrayList {
+func Shell[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
 	l := len(a)
 	// h-sort the array
 	h := 1

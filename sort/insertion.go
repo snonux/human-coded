@@ -4,7 +4,7 @@ import (
 	"codeberg.org/snonux/algorithms/ds"
 )
 
-func Insertion(a ds.ArrayList) ds.ArrayList {
+func Insertion[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
 	for i, _ := range a {
 		for j := i; j > 0; j-- {
 			if a[j] > a[j-1] {

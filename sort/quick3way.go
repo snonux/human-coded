@@ -5,13 +5,13 @@ import (
 )
 
 // Quick3Way uses a 3-way partitioning so it is more efficient dealing with duplicates
-func Quick3Way(a ds.ArrayList) ds.ArrayList {
+func Quick3Way[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
 	Shuffle(a)
 	quick3Way(a)
 	return a
 }
 
-func quick3Way(a ds.ArrayList) {
+func quick3Way[V ds.Number](a ds.ArrayList[V]) {
 	l := len(a)
 	if l <= 10 {
 		Insertion(a)

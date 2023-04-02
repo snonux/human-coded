@@ -4,46 +4,54 @@ import (
 	"fmt"
 	"math/rand"
 	"strings"
+	"golang.org/x/exp/constraints"
 )
 
-// Idea: Once Go got generics use generics here instead of hard coded int type
-type ArrayList []int
-
-func NewArrayList(l int) ArrayList {
-	return make(ArrayList, l)
+type Integer interface {
+	constraints.Integer
 }
 
-func NewRandomArrayList(l, max int) ArrayList {
-	a := make(ArrayList, l)
+type Number interface {
+	constraints.Integer | constraints.Float
+}
+
+type ArrayList[V Number] []V
+
+func NewArrayList[V Number](l int) ArrayList[V] {
+	return make(ArrayList[V], l)
+}
+
+func NewRandomArrayList[V Number](l, max int) ArrayList[V] {
+	a := make(ArrayList[V], l)
 	for i := 0; i < l; i++ {
 		if max > 0 {
-			a[i] = rand.Intn(max)
+			a[i] = V(rand.Intn(max))
 			continue
 		}
-		a[i] = rand.Int()
+		a[i] = V(rand.Int())
 	}
 	return a
 }
 
-func NewAscendingArrayList(l int) ArrayList {
-	a := make(ArrayList, l)
+func NewAscendingArrayList[V Number](l int) ArrayList[V] {
+	a := make(ArrayList[V], l)
 	for i := 0; i < l; i++ {
-		a[i] = i
+		a[i] = V(i)
 	}
 	return a
 }
 
-func NewDescendingArrayList(l int) ArrayList {
-	a := make(ArrayList, l)
+func NewDescendingArrayList[V Number](l int) ArrayList[V] {
+	a := make(ArrayList[V], l)
 	j := l - 1
 	for i := 0; i < l; i++ {
-		a[i] = j
+		a[i] = V(j)
 		j--
 	}
 	return a
 }
 
-func (a ArrayList) FirstN(n int) string {
+func (a ArrayList[V]) FirstN(n int) string {
 	var sb strings.Builder
 	j := n
 
@@ -63,7 +71,7 @@ func (a ArrayList) FirstN(n int) string {
 	return sb.String()
 }
 
-func (a ArrayList) Sorted() bool {
+func (a ArrayList[V]) Sorted() bool {
 	for i := len(a) - 1; i > 0; i-- {
 		if a[i] < a[i-1] {
 			return false
@@ -72,7 +80,7 @@ func (a ArrayList) Sorted() bool {
 	return true
 }
 
-func (a ArrayList) Swap(i, j int) {
+func (a ArrayList[V]) Swap(i, j int) {
 	aux := a[i]
 	a[i] = a[j]
 	a[j] = aux

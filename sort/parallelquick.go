@@ -6,13 +6,13 @@ import (
 	"codeberg.org/snonux/algorithms/ds"
 )
 
-func ParallelQuick(a ds.ArrayList) ds.ArrayList {
+func ParallelQuick[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
 	//Shuffle(a)
 	parallelQuick(a)
 	return a
 }
 
-func parallelQuick(a ds.ArrayList) {
+func parallelQuick[V ds.Number](a ds.ArrayList[V]) {
 	l := len(a)
 
 	if l < 1000 {

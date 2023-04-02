@@ -1,57 +1,60 @@
 package search
 
-import "fmt"
+import (
+	"fmt"
+	"codeberg.org/snonux/algorithms/ds"
+)
 
-type node struct {
-	key   int
-	val   int
-	left  *node
-	right *node
+type node[K, V ds.Number] struct {
+	key   K
+	val   V
+	left  *node[K,V]
+	right *node[K,V]
 }
 
-func (n *node) String() string {
-	recurse := func(n *node) string {
+func (n *node[K,V]) String() string {
+	recurse := func(n *node[K,V]) string {
 		if n == nil {
 			return ""
 		}
 		return n.String()
 	}
 
-	return fmt.Sprintf("node{%d:%d,%s,%s}",
+	return fmt.Sprintf("node[K,V]{%d:%d,%s,%s}",
 		n.key,
 		n.val,
 		recurse(n.left),
 		recurse(n.right))
 }
 
-type BST struct {
-	root *node
+type BST[K,V ds.Number] struct {
+	root *node[K,V]
 	size int
 }
 
-func NewBST() *BST {
-	return &BST{}
+func NewBST[K,V ds.Number]() *BST[K,V] {
+	return &BST[K,V]{}
 }
 
-func (t *BST) String() string {
+func (t *BST[K,V]) String() string {
 	if t.Empty() {
-		return "BST{}"
+		return "BST[K,V]{}"
 	}
 
-	return fmt.Sprintf("BST{%s}", t.root)
+	return fmt.Sprintf("BST[K,V]{%s}", t.root)
 }
 
-func (t *BST) Empty() bool {
+func (t *BST[K,V]) Empty() bool {
 	return t.root == nil
 }
 
-func (t *BST) Size() int {
+func (t *BST[K,V]) Size() int {
 	return t.size
 }
 
-func (t *BST) Put(key, val int) {
+func (t *BST[K,V]) Put(key K, val V) {
 	if t.Empty() {
-		t.root = &node{key, val, nil, nil}
+		t.root = &node[K,V]{key, val, nil, nil}
 		t.size++
 		return
 	}
@@ -61,7 +64,7 @@ func (t *BST) Put(key, val int) {
 		// key already in the tree
 		return
 	case NotFound:
-		*ptr = &node{key, val, nil, nil}
+		*ptr = &node[K,V]{key, val, nil, nil}
 		t.size++
 		return
 	default:
@@ -69,7 +72,7 @@ func (t *BST) Put(key, val int) {
 	}
 }
 
-func (t *BST) Get(key int) (int, error) {
+func (t *BST[K,V]) Get(key K) (V, error) {
 	_, n, err := t.search(&t.root, key)
 	if err != nil {
 		return 0, err
@@ -77,7 +80,7 @@ func (t *BST) Get(key int) (int, error) {
 	return n.val, nil
 }
 
-func (t *BST) Del(key int) (int, error) {
+func (t *BST[K,V]) Del(key K) (V, error) {
 	ptr, n, err := t.search(&t.root, key)
 	if err != nil {
 		return 0, err
@@ -119,7 +122,7 @@ func (t *BST) Del(key int) (int, error) {
 	}
 }
 
-func (t *BST) search(ptr **node, key int) (**node, *node, error) {
+func (t *BST[K,V]) search(ptr **node[K,V], key K) (**node[K,V], *node[K,V], error) {
 	n := *ptr
 	if n == nil {
 		return ptr, nil, NotFound
@@ -135,7 +138,7 @@ func (t *BST) search(ptr **node, key int) (**node, *node, error) {
 	}
 }
 
-func (t *BST) deleteMin(ptr **node) (*node, error) {
+func (t *BST[K,V]) deleteMin(ptr **node[K,V]) (*node[K,V], error) {
 	ptr, n, err := t.min(ptr)
 	if err != nil {
 		return nil, err
@@ -146,7 +149,7 @@ func (t *BST) deleteMin(ptr **node) (*node, error) {
 	return n, nil
 }
 
-func (t *BST) min(ptr **node) (**node, *node, error) {
+func (t *BST[K,V]) min(ptr **node[K,V]) (**node[K,V], *node[K,V], error) {
 	n := *ptr
 	if n == nil {
 		return nil, nil, NotFound
