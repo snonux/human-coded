@@ -12,6 +12,9 @@ const factor int = 10
 const minLength int = 1
 const maxLength int = 10000
 
+// Store here so that Go isn't optimizing the benchmark away.
+var benchResult interface{}
+
 func TestElementary(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
 		test[int,int](NewElementary[int,int](), i, t)
@@ -142,8 +145,6 @@ func benchmark[K ds.Integer, V ds.Number](s Set[K,V], l int, b *testing.B) {
 	list := ds.NewRandomArrayList[K](l, -1)
 
 	b.Run(fmt.Sprintf("random(%d)", l), func(b *testing.B) {
-		var benchResult V
-
 		b.ResetTimer()
 		for i, a := range list {
 			s.Put(a, V(i))
@@ -151,7 +152,5 @@ func benchmark[K ds.Integer, V ds.Number](s Set[K,V], l int, b *testing.B) {
 		for _, a := range list {
 			benchResult, _ = s.Get(a)
 		}
-
-		_ = benchResult
 	})
 }
