@@ -45,7 +45,15 @@ func TestGoMap(t *testing.T) {
 	}
 }
 
+// shortMaxLength caps the largest input size exercised under `go test -short`
+// (used by `make verify`, which runs under the race detector). The full range
+// still runs in a plain `make test`.
+const shortMaxLength int = 1000
+
 func test[K ds.Integer, V ds.Number](s Set[K,V], l int, t *testing.T) {
+	if testing.Short() && l > shortMaxLength {
+		t.Skipf("skipping size %d in -short mode", l)
+	}
 	keys := ds.NewRandomArrayList[K](l, l)
 	randoms := ds.NewRandomArrayList[V](l, -1)
 	mapping := make(map[K]V, l)

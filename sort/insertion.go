@@ -5,7 +5,7 @@ import (
 )
 
 func Insertion[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
-	for i, _ := range a {
+	for i := range a {
 		for j := i; j > 0; j-- {
 			if a[j] > a[j-1] {
 				break
