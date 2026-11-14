@@ -1,4 +1,4 @@
-module codeberg.org/snonux/algorithms
+module github.com/snonux/algorithms
 
 go 1.19
 

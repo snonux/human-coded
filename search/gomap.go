@@ -1,7 +1,7 @@
 package search
 
 import (
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 )
 
 type GoMap[K,V ds.Number] map[K]V

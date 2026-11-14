@@ -1,7 +1,7 @@
 package search
 
 import (
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 )
 
 type ElementaryElem[K, V ds.Number] struct {

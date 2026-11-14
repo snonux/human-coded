@@ -1,7 +1,7 @@
 package search
 
 import (
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 )
 
 type Hash[K ds.Integer,V ds.Number] struct {

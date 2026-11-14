@@ -1,7 +1,7 @@
 package sort
 
 import (
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 	"sync"
 	"time"
 )

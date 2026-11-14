@@ -2,7 +2,7 @@ package search
 
 import (
 	"fmt"
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 )
 
 type node[K, V ds.Number] struct {

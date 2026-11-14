@@ -5,7 +5,7 @@ import (
 	"testing"
 	quickcheck "testing/quick" // aliased: this package already has a quick() sort
 
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 )
 
 // This file provides property-based verification for every sort. Unlike the

@@ -3,7 +3,7 @@ package sort
 import (
 	"math/rand"
 
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 )
 
 func Shuffle[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {

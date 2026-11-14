@@ -3,7 +3,7 @@ package sort
 import (
 	"sync"
 
-	"codeberg.org/snonux/algorithms/ds"
+	"github.com/snonux/algorithms/ds"
 )
 
 func ParallelQuick[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {
