@@ -1,31 +1,31 @@
 package search
 
 import (
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
-type Hash[K ds.Integer,V ds.Number] struct {
-	buckets  []*Elementary[K,V]
+type Hash[K ds.Integer, V ds.Number] struct {
+	buckets  []*Elementary[K, V]
 	capacity int
 	size     int
 }
 
-func NewHash[K ds.Integer,V ds.Number](capacity int) *Hash[K,V] {
-	return &Hash[K,V]{
-		buckets:  make([]*Elementary[K,V], capacity),
+func NewHash[K ds.Integer, V ds.Number](capacity int) *Hash[K, V] {
+	return &Hash[K, V]{
+		buckets:  make([]*Elementary[K, V], capacity),
 		capacity: capacity,
 	}
 }
 
-func (h *Hash[K,V]) Empty() bool {
+func (h *Hash[K, V]) Empty() bool {
 	return h.Size() == 0
 }
 
-func (h *Hash[K,V]) Size() int {
+func (h *Hash[K, V]) Size() int {
 	return h.size
 }
 
-func (h *Hash[K,V]) hash(key K) int {
+func (h *Hash[K, V]) hash(key K) int {
 	// Mix the key in a full-width int64 rather than in K. K is any ds.Integer,
 	// so for a narrow type (e.g. int8) the "key<<10" term would shift past the
 	// type width and vanish to 0, destroying the intended high-bit mixing (and
@@ -40,11 +40,11 @@ func (h *Hash[K,V]) hash(key K) int {
 	return int(i) % h.capacity
 }
 
-func (h *Hash[K,V]) Put(key K, val V) {
+func (h *Hash[K, V]) Put(key K, val V) {
 	i := h.hash(key)
 
 	if h.buckets[i] == nil {
-		elem := NewElementary[K,V]()
+		elem := NewElementary[K, V]()
 		elem.Put(key, val)
 		h.buckets[i] = elem
 		return
@@ -53,7 +53,7 @@ func (h *Hash[K,V]) Put(key K, val V) {
 	h.buckets[i].Put(key, val)
 }
 
-func (h *Hash[K,V]) Get(key K) (V, error) {
+func (h *Hash[K, V]) Get(key K) (V, error) {
 	i := h.hash(key)
 
 	if h.buckets[i] == nil {
@@ -63,7 +63,7 @@ func (h *Hash[K,V]) Get(key K) (V, error) {
 	return h.buckets[i].Get(key)
 }
 
-func (h *Hash[K,V]) Del(key K) (V, error) {
+func (h *Hash[K, V]) Del(key K) (V, error) {
 	i := h.hash(key)
 
 	if h.buckets[i] == nil {

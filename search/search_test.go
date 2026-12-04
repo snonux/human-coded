@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/snonux/algorithms/ds"
-	"github.com/snonux/algorithms/sort"
+	"git.buetow.org/algorithms/ds"
+	"git.buetow.org/algorithms/sort"
 )
 
 const factor int = 10
@@ -17,31 +17,31 @@ var benchResult interface{}
 
 func TestElementary(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test[int,int](NewElementary[int,int](), i, t)
+		test[int, int](NewElementary[int, int](), i, t)
 	}
 }
 
 func TestBST(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test[int,int](NewBST[int,int](), i, t)
+		test[int, int](NewBST[int, int](), i, t)
 	}
 }
 
 func TestRedBlackBST(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test[int,int](NewRedBlackBST[int,int](), i, t)
+		test[int, int](NewRedBlackBST[int, int](), i, t)
 	}
 }
 
 func TestHash(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test[int,int](NewHash[int,int](i*2), i, t)
+		test[int, int](NewHash[int, int](i*2), i, t)
 	}
 }
 
 func TestGoMap(t *testing.T) {
 	for i := minLength; i <= maxLength; i *= factor {
-		test[int,int](NewGoMap[int,int](), i, t)
+		test[int, int](NewGoMap[int, int](), i, t)
 	}
 }
 
@@ -50,7 +50,7 @@ func TestGoMap(t *testing.T) {
 // still runs in a plain `make test`.
 const shortMaxLength int = 1000
 
-func test[K ds.Integer, V ds.Number](s Set[K,V], l int, t *testing.T) {
+func test[K ds.Integer, V ds.Number](s Set[K, V], l int, t *testing.T) {
 	if testing.Short() && l > shortMaxLength {
 		t.Skipf("skipping size %d in -short mode", l)
 	}
@@ -115,41 +115,41 @@ func test[K ds.Integer, V ds.Number](s Set[K,V], l int, t *testing.T) {
 }
 
 func BenchmarkElementary(t *testing.B) {
-	s := NewElementary[int,int]()
+	s := NewElementary[int, int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark[int,int](s, i, t)
+		benchmark[int, int](s, i, t)
 	}
 }
 
 func BenchmarkBST(t *testing.B) {
-	s := NewBST[int,int]()
+	s := NewBST[int, int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark[int,int](s, i, t)
+		benchmark[int, int](s, i, t)
 	}
 }
 
 func BenchmarkRedBlackBST(t *testing.B) {
-	s := NewRedBlackBST[int,int]()
+	s := NewRedBlackBST[int, int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark[int,int](s, i, t)
+		benchmark[int, int](s, i, t)
 	}
 }
 
 func BenchmarkHash(t *testing.B) {
-	s := NewHash[int,int](maxLength * 2)
+	s := NewHash[int, int](maxLength * 2)
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark[int,int](s, i, t)
+		benchmark[int, int](s, i, t)
 	}
 }
 
 func BenchmarkGoMap(t *testing.B) {
-	s := NewGoMap[int,int]()
+	s := NewGoMap[int, int]()
 	for i := minLength; i <= maxLength; i *= factor {
-		benchmark[int,int](s, i, t)
+		benchmark[int, int](s, i, t)
 	}
 }
 
-func benchmark[K ds.Integer, V ds.Number](s Set[K,V], l int, b *testing.B) {
+func benchmark[K ds.Integer, V ds.Number](s Set[K, V], l int, b *testing.B) {
 	list := ds.NewRandomArrayList[K](l, -1)
 
 	b.Run(fmt.Sprintf("random(%d)", l), func(b *testing.B) {

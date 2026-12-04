@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 // Store here so that Go isn't optimizing the benchmark away.

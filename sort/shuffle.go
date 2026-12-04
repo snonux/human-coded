@@ -3,7 +3,7 @@ package sort
 import (
 	"math/rand"
 
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 func Shuffle[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {

@@ -3,7 +3,7 @@ package sort
 import (
 	"sync"
 
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 func ParallelMerge[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {

@@ -1,7 +1,7 @@
-?   	codeberg.org/snonux/algorithms/ds	[no test files]
+?   	git.buetow.org/algorithms/ds	[no test files]
 goos: linux
 goarch: amd64
-pkg: codeberg.org/snonux/algorithms/queue
+pkg: git.buetow.org/algorithms/queue
 cpu: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz
 BenchmarkElementaryPriority/randomInsert(1)-8         	41022816	        34.98 ns/op
 BenchmarkElementaryPriority/randomInsertAndDeleteMax(1)-8         	19580256	        53.73 ns/op
@@ -16,10 +16,10 @@ BenchmarkHeapPriority/randomInsertAndDeleteMax(100)-8             	  308568	    
 BenchmarkHeapPriority/randomInsert(10000)-8                       	    2870	    398855 ns/op
 BenchmarkHeapPriority/randomInsertAndDeleteMax(10000)-8           	     810	   1434522 ns/op
 PASS
-ok  	codeberg.org/snonux/algorithms/queue	17.927s
+ok  	git.buetow.org/algorithms/queue	17.927s
 goos: linux
 goarch: amd64
-pkg: codeberg.org/snonux/algorithms/search
+pkg: git.buetow.org/algorithms/search
 cpu: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz
 BenchmarkElementary/random(1)-8         	1000000000	         0.0000008 ns/op
 BenchmarkElementary/random(10)-8        	1000000000	         0.0000016 ns/op
@@ -47,10 +47,10 @@ BenchmarkGoMap/random(100)-8            	1000000000	         0.0000056 ns/op
 BenchmarkGoMap/random(1000)-8           	1000000000	         0.0000626 ns/op
 BenchmarkGoMap/random(10000)-8          	1000000000	         0.0007359 ns/op
 PASS
-ok  	codeberg.org/snonux/algorithms/search	3.293s
+ok  	git.buetow.org/algorithms/search	3.293s
 goos: linux
 goarch: amd64
-pkg: codeberg.org/snonux/algorithms/sort
+pkg: git.buetow.org/algorithms/sort
 cpu: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz
 BenchmarkSelectionSort/random(1)-8         	24253128	        59.91 ns/op
 BenchmarkSelectionSort/ascending(1)-8      	20499001	        64.40 ns/op
@@ -146,4 +146,4 @@ BenchmarkQuick3WaySort/random(1000000)-8            	       8	 135031754 ns/op
 BenchmarkQuick3WaySort/ascending(1000000)-8         	       8	 136998670 ns/op
 BenchmarkQuick3WaySort/descending(1000000)-8        	       8	 137313295 ns/op
 PASS
-ok  	codeberg.org/snonux/algorithms/sort	140.563s
+ok  	git.buetow.org/algorithms/sort	140.563s

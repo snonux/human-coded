@@ -1,7 +1,7 @@
 package sort
 
 import (
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 func Merge[V ds.Number](a ds.ArrayList[V]) ds.ArrayList[V] {

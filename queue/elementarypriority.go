@@ -1,7 +1,7 @@
 package queue
 
 import (
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 type ElementaryPriority[T ds.Number] struct {

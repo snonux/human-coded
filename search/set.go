@@ -2,7 +2,7 @@ package search
 
 import (
 	"fmt"
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 var (
@@ -10,7 +10,7 @@ var (
 	NotImplemented = fmt.Errorf("method not implemented")
 )
 
-type Set[K ds.Integer,V ds.Number] interface {
+type Set[K ds.Integer, V ds.Number] interface {
 	Empty() bool
 	Size() int
 	Put(key K, val V)

@@ -1,35 +1,35 @@
 package search
 
 import (
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 type ElementaryElem[K, V ds.Number] struct {
 	key  K
 	val  V
-	next *ElementaryElem[K,V]
+	next *ElementaryElem[K, V]
 }
 
-type Elementary[K,V ds.Number] struct {
-	root *ElementaryElem[K,V]
+type Elementary[K, V ds.Number] struct {
+	root *ElementaryElem[K, V]
 	size int
 }
 
-func NewElementary[K, V ds.Number]() *Elementary[K,V] {
-	return &Elementary[K,V]{}
+func NewElementary[K, V ds.Number]() *Elementary[K, V] {
+	return &Elementary[K, V]{}
 }
 
-func (s *Elementary[K,V]) Empty() bool {
+func (s *Elementary[K, V]) Empty() bool {
 	return s.root == nil
 }
 
-func (s *Elementary[K,V]) Size() int {
+func (s *Elementary[K, V]) Size() int {
 	return s.size
 }
 
-func (s *Elementary[K,V]) Put(key K, val V) {
+func (s *Elementary[K, V]) Put(key K, val V) {
 	if s.Empty() {
-		s.root = &ElementaryElem[K,V]{key, val, nil}
+		s.root = &ElementaryElem[K, V]{key, val, nil}
 		s.size++
 		return
 	}
@@ -42,7 +42,7 @@ func (s *Elementary[K,V]) Put(key K, val V) {
 			return
 		}
 		if elem.next == nil {
-			elem.next = &ElementaryElem[K,V]{key, val, nil}
+			elem.next = &ElementaryElem[K, V]{key, val, nil}
 			s.size++
 			return
 		}
@@ -50,7 +50,7 @@ func (s *Elementary[K,V]) Put(key K, val V) {
 	}
 }
 
-func (s *Elementary[K,V]) Get(key K) (V, error) {
+func (s *Elementary[K, V]) Get(key K) (V, error) {
 	elem := s.root
 
 	for elem != nil {
@@ -63,7 +63,7 @@ func (s *Elementary[K,V]) Get(key K) (V, error) {
 	return 0, NotFound
 }
 
-func (s *Elementary[K,V]) Del(key K) (V, error) {
+func (s *Elementary[K, V]) Del(key K) (V, error) {
 	if s.Empty() {
 		return 0, NotFound
 	}

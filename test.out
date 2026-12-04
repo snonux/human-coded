@@ -1,6 +1,6 @@
 go clean -testcache
 go test ./... -v
-?   	codeberg.org/snonux/algorithms/ds	[no test files]
+?   	git.buetow.org/algorithms/ds	[no test files]
 === RUN   TestElementaryPriority
 === RUN   TestElementaryPriority/1
     queue_test.go:37: Size 1 false
@@ -24,7 +24,7 @@ go test ./... -v
     --- PASS: TestHeapPriority/100 (0.00s)
     --- PASS: TestHeapPriority/10000 (0.00s)
 PASS
-ok  	codeberg.org/snonux/algorithms/queue	0.093s
+ok  	git.buetow.org/algorithms/queue	0.093s
 === RUN   TestElementary
 --- PASS: TestElementary (0.29s)
 === RUN   TestBST
@@ -36,7 +36,7 @@ ok  	codeberg.org/snonux/algorithms/queue	0.093s
 === RUN   TestGoMap
 --- PASS: TestGoMap (0.00s)
 PASS
-ok  	codeberg.org/snonux/algorithms/search	0.326s
+ok  	git.buetow.org/algorithms/search	0.326s
 === RUN   TestSelectionSort
 === RUN   TestSelectionSort/1
 === PAUSE TestSelectionSort/1
@@ -212,4 +212,4 @@ ok  	codeberg.org/snonux/algorithms/search	0.326s
     --- PASS: TestShuffleSort/1000 (0.00s)
     --- PASS: TestShuffleSort/100000 (0.00s)
 PASS
-ok  	codeberg.org/snonux/algorithms/sort	1.364s
+ok  	git.buetow.org/algorithms/sort	1.364s

@@ -1,7 +1,7 @@
 package sort
 
 import (
-	"github.com/snonux/algorithms/ds"
+	"git.buetow.org/algorithms/ds"
 )
 
 // Quick3Way uses a 3-way partitioning so it is more efficient dealing with duplicates
