@@ -1,8 +1,6 @@
 package main
 
 import (
-	"reflect"
-	"sort"
 	"testing"
 )
 
@@ -54,29 +52,36 @@ func TestTopKFrequent(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := topKFrequent(tt.nums, tt.k)
-			
-			// Since the order of elements with same frequency can vary, 
-			// and LeetCode usually doesn't care about order of the result slice,
-			// we sort both and compare if they are the same.
-			// However, for the "basic case" the current implementation is deterministic 
-			// based on SortFunc and map iteration (though map iteration is random in Go).
-			
+
 			if len(got) != len(tt.want) {
 				t.Errorf("topKFrequent() got length %d, want %d", len(got), len(tt.want))
 				return
 			}
 
-			// Create copies to sort so we don't mutate the original results if needed
-			gotSorted := make([]int, len(got))
-			copy(gotSorted, got)
-			sort.Ints(gotSorted)
+			// Calculate frequencies of all numbers in input
+			counts := make(map[int]int)
+			for _, n := range tt.nums {
+				counts[n]++
+			}
 
-			wantSorted := make([]int, len(tt.want))
-			copy(wantSorted, tt.want)
-			sort.Ints(wantSorted)
+			// Check that every element in 'got' is actually among the top K
+			// A simple way: check if any element in 'got' has a lower frequency 
+			// than any element NOT in 'got'.
+			inGot := make(map[int]bool)
+			for _, n := range got {
+				inGot[n] = true
+			}
 
-			if !reflect.DeepEqual(gotSorted, wantSorted) {
-				t.Errorf("topKFrequent() = %v, want %v (sorted: got %v, want %v)", got, tt.want, gotSorted, wantSorted)
+			for n, freqGot := range counts {
+				if !inGot[n] {
+					// n is not in result. It should have frequency <= any element in result.
+					for _, g := range got {
+						if counts[g] < freqGot {
+							t.Errorf("topKFrequent() = %v; element %d (freq %d) is not in result, but element %d (freq %d) is", got, n, freqGot, g, counts[g])
+							return
+						}
+					}
+				}
 			}
 		})
 	}
